@@ -1,3 +1,4 @@
+#include <string.h>
 char *replace(char *source, char *pattern, char *replacement)
 {
     int length_source = strlen(source);

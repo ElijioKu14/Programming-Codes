@@ -1,3 +1,4 @@
+#include <string.h>
 char *trim(char *dest)
 {
     int length = 0;

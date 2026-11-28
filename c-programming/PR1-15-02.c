@@ -1,4 +1,13 @@
 #include<stdio.h>
+#include <string.h>
+
+/* Safe replacement for gets() (removed in C11): reads a line and strips the newline */
+static char *read_line(char *buf, int size)
+{
+    if (!fgets(buf, size, stdin)) return NULL;
+    buf[strcspn(buf, "\n")] = '\0';
+    return buf;
+}
 
 int parser(char *expr, int *n)
 {
@@ -30,6 +39,6 @@ int main()
 {
     int n = 0;
     char input[10000];
-    gets(input);
+    read_line(input, sizeof(input));
     printf("%d", parser(input, &n));
 }

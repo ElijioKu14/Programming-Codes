@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <math.h>
-void sortarrays(int a[],int b[],int l)
+void sortarrays(float a[],float b[],int l)
 {
     int i,j;
     i = 0;
@@ -15,8 +15,8 @@ void sortarrays(int a[],int b[],int l)
         }
 
         //swapping
-        int temp = a[i];
-        int temp2 = b[i];
+        float temp = a[i];
+        float temp2 = b[i];
         a[i] = a[index_of_smallest];
         b[i] = b[index_of_smallest];
         a[index_of_smallest] = temp;
