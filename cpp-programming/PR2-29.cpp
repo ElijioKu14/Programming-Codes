@@ -1,3 +1,6 @@
+#include <iostream>
+using namespace std;
+
 class Set
 {
   private:
@@ -66,10 +69,46 @@ class Set
         return added;
 
     }
-    	void display()
+
+    Set operator+ (Set a){
+        Set Union;
+        for(int i = 0; i <count;i++)
+        {
+            Union.element[i] = element[i];
+        }
+        Union.count = count;
+        Union.add(a);
+        return Union;
+    }
+
+    Set operator- (Set a){
+        bool flag = false;
+        Set intersect;
+        for(int i = 0; i <a.count; i++)
+        {
+            for(int j = 0; j<count; j++)
+            {
+                if(a.element[i]== element[j])
+                {
+                    flag = true;
+                    break;
+                }
+            }
+            if(flag){
+                intersect.element[intersect.count]= a.element[i];
+                intersect.count++;
+                flag = false;
+            }
+
+        }
+        return intersect;
+    }
+
+  	void display()
     {
       int j;
       for(j = 0;j < count;j ++)
         std::cout<<element[j]<<" ";
     }
+
 };

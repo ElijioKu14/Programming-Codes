@@ -1,5 +1,13 @@
 #include <stdio.h>
 #include <string.h>
+
+// Safe replacement for gets() (removed from C++14): reads a line and strips the newline
+static char *read_line(char *buf, int size)
+{
+    if (!fgets(buf, size, stdin)) return NULL;
+    buf[strcspn(buf, "\n")] = '\0';
+    return buf;
+}
 struct TrieNd
 {
     int LK[26];
@@ -70,9 +78,9 @@ int main()
 {
     char string1[300], string2[300];
     int i, first = 0;
-    while(gets(string1))
+    while(read_line(string1, sizeof(string1)))
     {
-        gets(string2); //input string2
+        read_line(string2, sizeof(string2)); //input string2
         if(first)
             puts("");
         first = 1;
@@ -88,7 +96,7 @@ int main()
             dfs2(0, 0);
         else
             puts("No common sequence.");
-        gets(string1); //input string1
+        read_line(string1, sizeof(string1)); //input string1
     }
     return 0;
 }

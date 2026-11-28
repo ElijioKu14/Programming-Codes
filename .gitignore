@@ -1,0 +1,12 @@
+# Compiled output
+*.exe
+*.out
+*.o
+*.obj
+a.out
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

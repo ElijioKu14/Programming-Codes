@@ -8,16 +8,26 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: configure
-      run: ./configure
-    - name: make
-      run: make
-    - name: make check
-      run: make check
-    - name: make distcheck
-      run: make distcheck
+      - uses: actions/checkout@v4
+
+      # Many files are online-judge submissions that contain only the required
+      # function or class (the judge supplies main), so we check that every
+      # file compiles rather than linking each one into a program.
+      - name: Check C files compile
+        run: |
+          status=0
+          for f in c-programming/*.c; do
+            gcc -std=gnu11 -fsyntax-only "$f" || { echo "::error file=$f::failed to compile"; status=1; }
+          done
+          exit $status
+
+      - name: Check C++ files compile
+        run: |
+          status=0
+          for f in cpp-programming/*.cpp data-structures/*.cpp algorithms/*.cpp; do
+            g++ -std=gnu++17 -fsyntax-only "$f" || { echo "::error file=$f::failed to compile"; status=1; }
+          done
+          exit $status
