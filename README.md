@@ -2,7 +2,7 @@
 
 ![C/C++ CI](https://github.com/ElijioKu14/Programming-Codes/actions/workflows/c-cpp.yml/badge.svg)
 
-My C and C++ solutions from four computer science courses at National Dong Hwa University (NDHU): Programming I (C), Programming II (C++ and object-oriented programming), Data Structures, and Algorithms. There are 122 programs in total. Most were submitted to the course's online judge.
+My C and C++ solutions from four computer science courses: Programming I (C), Programming II (C++ and object-oriented programming), Data Structures, and Algorithms. There are 122 programs in total. Most were submitted to the course's online judge.
 
 | Folder | Course | Files | Highlights |
 |---|---|---|---|
